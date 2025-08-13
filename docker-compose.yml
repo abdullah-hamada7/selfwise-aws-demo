@@ -1,0 +1,38 @@
+services:
+  self-db:
+    image: mysql:8.0
+    container_name: self-mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: selfrootpass
+      MYSQL_DATABASE: selfdb
+      MYSQL_USER: selfuser
+      MYSQL_PASSWORD: selfpass
+    networks:
+      - selfnet
+    restart: always
+    volumes:
+      - self-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot", "-pselfrootpass"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  self-app:
+    image: abdullahhamada7/selfwise-aws-demo:1.0
+    container_name: self-app
+    depends_on:
+      self-db:
+        condition: service_healthy
+    ports:
+      - "8080:8080"
+    networks:
+      - selfnet
+    restart: always
+
+networks:
+  selfnet:
+    driver: bridge
+
+volumes:
+  self-data:

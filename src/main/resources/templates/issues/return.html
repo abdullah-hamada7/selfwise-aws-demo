@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Return Book</title>
+    <meta charset="UTF-8">
+</head>
+<body>
+<h1>Return Book</h1>
+
+<div>
+    <p><strong>Book:</strong> <span th:text="${issue.book.title}"></span></p>
+    <p><strong>Student:</strong> <span th:text="${issue.student.name}"></span></p>
+    <p><strong>Issued Date:</strong> <span th:text="${issue.issueDate}"></span></p>
+    <p><strong>Due Date:</strong> <span th:text="${issue.dueDate}"></span></p>
+</div>
+
+<form th:action="@{'/issues/return/' + ${issue.id}}" method="post">
+    <button type="submit">Confirm Return</button>
+    <a th:href="@{/issues}">Cancel</a>
+</form>
+
+</body>
+</html>
